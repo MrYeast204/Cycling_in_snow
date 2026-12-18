@@ -9,7 +9,7 @@ typedef struct Edge {
     Node* destination;
     int weight;
     struct Edge* next;
-}
+} Edge;
 
 typedef struct Node {
     int id;
@@ -25,6 +25,17 @@ Graph create_graph(void);
 
 bool is_empty(Graph g);
 
-void insert_node(Graph g, Node v);
+bool insert_node(Graph* g);
+
+bool insert_edge(Graph* g, int src, int dest, int weight);
+
+bool delete_node(Graph* g, int id);
+
+/* hjälpfunktion för delete_edge. Denna funktion tar bara bort en specifik båge.
+ * Inte den kompletta sammanslutningen mellan två noder.
+ */
+bool delete_edge_one_way(Graph* g, int src, int dest);
+
+bool delete_edge(Graph* g, int src, int dest);
 
 #endif
